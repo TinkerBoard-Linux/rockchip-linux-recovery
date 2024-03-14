@@ -1223,6 +1223,7 @@ main(int argc, char **argv)
             prompt_and_wait();
     }
 
+#if 0
     if (sdupdate_package != NULL && bSDBootUpdate) {
         if (status == INSTALL_SUCCESS) {
             char *SDDdevice =
@@ -1256,6 +1257,7 @@ main(int argc, char **argv)
             free(udiskDev);
         }
     }
+#endif
 
     // Otherwise, get ready to boot the main system...
     finish_recovery(send_intent);

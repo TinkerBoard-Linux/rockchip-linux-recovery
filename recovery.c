@@ -73,6 +73,7 @@ static const char *UDISK_ROOT2 = "/mnt/usb_storage";
 static const char *TEMPORARY_LOG_FILE = "/tmp/recovery.log";
 static const char *SIDELOAD_TEMP_DIR = "/tmp/sideload";
 static const char *coldboot_done = "/dev/.coldboot_done";
+static const char *UPDATE_STATUS_FILE = "/data/update_status.txt";
 
 char systemFlag[252];
 bool bSDBootUpdate = false;
@@ -1216,11 +1217,21 @@ main(int argc, char **argv)
         status = INSTALL_ERROR;  // No command specified
     }
 
+    FILE *fp = fopen_path(UPDATE_STATUS_FILE, "w");
+    if (fp == NULL) {
+        LOGE("Can't open %s\n", UPDATE_STATUS_FILE);
+    } else {
+        char update_status[10];
+        sprintf(update_status, "%d", status);
+        fputs(update_status, fp);
+        check_and_fclose(fp, UPDATE_STATUS_FILE);
+    }
+
     if (status != INSTALL_SUCCESS) ui_set_background(BACKGROUND_ICON_ERROR);
     if (status != INSTALL_SUCCESS) {
         LOGE("\n Install fail! \n");
-        if (!bSDBootUpdate && !bUdiskUpdate && ui_text_visible())
-            prompt_and_wait();
+        //if (!bSDBootUpdate && !bUdiskUpdate && ui_text_visible())
+        //    prompt_and_wait();
     }
 
 #if 0

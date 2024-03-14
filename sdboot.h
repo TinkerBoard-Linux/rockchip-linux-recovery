@@ -16,6 +16,7 @@
 #define _SDBOOT_H_
 
 #define EX_SDCARD_ROOT  "/mnt/sdcard"
+#define DATA_ROOT  "/data"
 
 #ifdef  __cplusplus
 extern "C" {

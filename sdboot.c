@@ -153,7 +153,8 @@ bool is_sdcard_update(void)
         return false;
     }
 
-    strlcpy(configFile, EX_SDCARD_ROOT, sizeof(configFile));
+    //strlcpy(configFile, EX_SDCARD_ROOT, sizeof(configFile));
+    strlcpy(configFile, DATA_ROOT, sizeof(configFile));
     strlcat(configFile, "/sd_boot_config.config", sizeof(configFile));
     LOGI("configFile = %s \n", configFile);
     ret = get_cfg_Item(configFile, str_key, str_val, &vlen);

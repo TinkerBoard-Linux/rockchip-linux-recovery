@@ -61,10 +61,10 @@ static const struct option OPTIONS[] = {
     { NULL, 0, NULL, 0 },
 };
 
-static const char *COMMAND_FILE = "/userdata/recovery/command";
-static const char *INTENT_FILE = "/userdata/recovery/intent";
-static const char *LOG_FILE = "/userdata/recovery/log";
-static const char *LAST_LOG_FILE = "/userdata/recovery/last_log";
+static const char *COMMAND_FILE = "/data/recovery/command";
+static const char *INTENT_FILE = "/data/recovery/intent";
+static const char *LOG_FILE = "/data/recovery/log";
+static const char *LAST_LOG_FILE = "/data/recovery/last_log";
 static const char *SDCARD_ROOT = "/sdcard";
 static const char *SDCARD_ROOT2 = "/mnt/external_sd";
 static const char *USERDATA_ROOT = "/userdata";

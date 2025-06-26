@@ -61,10 +61,10 @@ static const struct option OPTIONS[] = {
     { NULL, 0, NULL, 0 },
 };
 
-static const char *COMMAND_FILE = "/userdata/recovery/command";
-static const char *INTENT_FILE = "/userdata/recovery/intent";
-static const char *LOG_FILE = "/userdata/recovery/log";
-static const char *LAST_LOG_FILE = "/userdata/recovery/last_log";
+static const char *COMMAND_FILE = "/data/fota/recovery/command";
+static const char *INTENT_FILE = "/data/fota/recovery/intent";
+static const char *LOG_FILE = "/data//fota/recovery/log";
+static const char *LAST_LOG_FILE = "/data/fota/recovery/last_log";
 static const char *SDCARD_ROOT = "/sdcard";
 static const char *SDCARD_ROOT2 = "/mnt/external_sd";
 static const char *USERDATA_ROOT = "/userdata";
@@ -73,6 +73,7 @@ static const char *UDISK_ROOT2 = "/mnt/usb_storage";
 static const char *TEMPORARY_LOG_FILE = "/tmp/recovery.log";
 static const char *SIDELOAD_TEMP_DIR = "/tmp/sideload";
 static const char *coldboot_done = "/dev/.coldboot_done";
+static const char *UPDATE_STATUS_FILE = "/data/fota/recovery/update_status.txt";
 
 char systemFlag[252];
 bool bSDBootUpdate = false;
@@ -1216,13 +1217,24 @@ main(int argc, char **argv)
         status = INSTALL_ERROR;  // No command specified
     }
 
+    FILE *fp = fopen_path(UPDATE_STATUS_FILE, "w");
+    if (fp == NULL) {
+        LOGE("Can't open %s\n", UPDATE_STATUS_FILE);
+    } else {
+        char update_status[10];
+        sprintf(update_status, "%d", status);
+        fputs(update_status, fp);
+        check_and_fclose(fp, UPDATE_STATUS_FILE);
+    }
+
     if (status != INSTALL_SUCCESS) ui_set_background(BACKGROUND_ICON_ERROR);
     if (status != INSTALL_SUCCESS) {
         LOGE("\n Install fail! \n");
-        if (!bSDBootUpdate && !bUdiskUpdate && ui_text_visible())
-            prompt_and_wait();
+        //if (!bSDBootUpdate && !bUdiskUpdate && ui_text_visible())
+        //    prompt_and_wait();
     }
 
+#if 0
     if (sdupdate_package != NULL && bSDBootUpdate) {
         if (status == INSTALL_SUCCESS) {
             char *SDDdevice =
@@ -1256,6 +1268,7 @@ main(int argc, char **argv)
             free(udiskDev);
         }
     }
+#endif
 
     // Otherwise, get ready to boot the main system...
     finish_recovery(send_intent);
